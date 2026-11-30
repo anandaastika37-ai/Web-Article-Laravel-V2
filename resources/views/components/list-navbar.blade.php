@@ -1,7 +1,12 @@
-@props(['active' => false])
-<li class="w-full">
-    <a {{ $attributes->merge([
-        'class' => 'relative flex items-center justify-between w-full pb-1 font-medium rounded-sm hover:bg-gray-300 hover:text-black font-poppins text-sm '
-            . ($active ? 'bg-gray-300 p-3 text-black rounded-sm' : 'p-3 text-white')
-    ]) }}>{{ $slot }}</a>
+@props(['href' => '#', 'active' => false])
+
+<li>
+    <a href="{{ $href }}" @if ($active) aria-current="page" @endif
+        {{ $attributes->class([
+            'block rounded-lg px-3 py-2 text-sm font-medium transition-colors md:rounded-full md:px-4',
+            'bg-gray-100 text-gray-900' => $active,
+            'text-gray-600 hover:bg-gray-100 hover:text-gray-900' => !$active,
+        ]) }}>
+        {{ $slot }}
+    </a>
 </li>

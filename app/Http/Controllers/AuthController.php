@@ -9,15 +9,15 @@ use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
-    public function showRegiter() { return view('auth.signup'); }
+    public function showRegister() { return view('auth.signup'); }
     public function showLogin() { return view('auth.login'); }
 
     public function register(Request $request){
         $data = $request->validate(
             [
-                ['username' => 'required' , 'string' , 'max:255'],
-                ['email' => 'required' , 'email' , 'max:255'  , 'unique:users'],
-                ['password' => 'required' , 'confirmed' , Password::min(8) ]
+                'username' => ['required' , 'string' , 'max:255'],
+                'email' => ['required' , 'email' , 'max:255'  , 'unique:users'],
+                'password' => ['required' , 'confirmed' , Password::min(8)]
             ]
         );
         $user = User::create($data);
@@ -29,13 +29,13 @@ class AuthController extends Controller
 
     public function login(Request $request){
         $credensials = $request->validate([
-            ['email' => 'required' , 'email'],
-            ['password' =>  'required']
+            'email' => ['required' , 'email'],
+            'password' =>  ['required']
         ]);
 
         if(Auth::attempt($credensials , $request->boolean('remember'))){
             $request->session()->regenerate();
-            return redirect()->intended('dashboard.main-dashboard');
+            return redirect()->intended(route('dashboard.main-dashboard'));
         }
 
         return back()

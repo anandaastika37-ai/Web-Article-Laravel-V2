@@ -10,12 +10,6 @@ Route::get('/', function () {
 });
 Route::get('/category', [categoryController::class, 'getCategoryName']);
 Route::get('/explore', [ArticleController::class , 'index']);
-Route::get('/login' , function() {
-    return view('auth.login');
-});
-Route::get('/signUp' , function() {
-    return view('auth.signup');
-});
 
 Route::middleware('guest')->group(function(){
     Route::get('/register' , [AuthController::class , 'showRegister'])->name('register');
@@ -25,6 +19,6 @@ Route::middleware('guest')->group(function(){
 });
 
 Route::middleware('auth')->group(function(){
-    Route::get('/dashboard' , fn() => view('dashboard.main-dashboard'))->name('dashboard');
+    Route::get('/dashboard' , fn() => view('dashboard.main-dashboard')) ->name('dashboard.main-dashboard');
     Route::post('/logout' , [AuthController::class , 'logout'])->name('logout');
 });
