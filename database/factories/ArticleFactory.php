@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -11,7 +12,8 @@ class ArticleFactory extends Factory
     public function definition(): array
     {
         return [
-            'category_id' => Category::inRandomOrder()->value('id'),
+            'user_id'      => User::inRandomOrder()->value('id'),
+            'category_id'  => Category::inRandomOrder()->value('id'),
             'headline'     => rtrim(fake()->sentence(6), '.'),
             'subheadline'  => fake()->sentence(12),
             'lead'         => fake()->sentence(20),
