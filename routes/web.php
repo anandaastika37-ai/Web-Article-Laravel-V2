@@ -19,6 +19,7 @@ Route::middleware('guest')->group(function(){
 });
 
 Route::middleware('auth')->group(function(){
-    Route::get('/dashboard' , fn() => view('dashboard.main-dashboard')) ->name('dashboard.main-dashboard');
+    Route::get('/main' , fn() => view('dashboard.main-dashboard'))->name('dashboard.main-dashboard');
+    Route::get('/manage' , fn() => view('dashboard.manage'))->name('dashboard.manage');
     Route::post('/logout' , [AuthController::class , 'logout'])->name('logout');
 });
