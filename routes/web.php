@@ -10,6 +10,9 @@ Route::get('/', function () {
 });
 Route::get('/category', [categoryController::class, 'getCategoryName']);
 Route::get('/explore', [ArticleController::class , 'index']);
+Route::get('/write', function() {
+    return view('dashboard.form.create');
+});
 
 Route::middleware('guest')->group(function(){
     Route::get('/register' , [AuthController::class , 'showRegister'])->name('register');
