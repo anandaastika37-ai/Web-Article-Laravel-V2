@@ -25,4 +25,8 @@ Route::middleware('auth')->group(function(){
     Route::get('/main' , fn() => view('dashboard.main-dashboard'))->name('dashboard.main-dashboard');
     Route::get('/manage' , fn() => view('dashboard.manage'))->name('dashboard.manage');
     Route::post('/logout' , [AuthController::class , 'logout'])->name('logout');
+
+    route::get('/manage' , fn() => redirect()->route('dashboard.manage'));
+    Route::resource('article' , ArticleController::class)->except(['show']);
 });
+

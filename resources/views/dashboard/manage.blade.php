@@ -34,13 +34,13 @@
 
                 <select name="sort"
                     class="h-8 rounded-md border border-gray-300 bg-white px-2.5 text-xs text-gray-700 shadow-xs transition focus:border-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-800">
-                        <option value="latest">Newest</option>
-                        <option value="oldest">Oldest</option>
-                        <option value="updated">Recently Updated</option>
-                        <option value="title_asc">Title (A-Z)</option>
-                        <option value="title_desc">Title (Z-A)</option>
-                        <option value="most_viewed">Most Viewed</option>
-                        <option value="least_viewed">Least Viewed</option>
+                    <option value="latest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="updated">Recently Updated</option>
+                    <option value="title_asc">Title (A-Z)</option>
+                    <option value="title_desc">Title (Z-A)</option>
+                    <option value="most_viewed">Most Viewed</option>
+                    <option value="least_viewed">Least Viewed</option>
                 </select>
 
                 <a href="/write"
@@ -49,10 +49,54 @@
                 </a>
             </div>
         </div>
-        <div class="article">
-            <article>
-                <div class="">
-                    <h3></h3>
+        <div class="article mt-5 px-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <article
+                class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-300 hover:shadow-sm">
+
+                {{-- Thumbnail + status --}}
+                <div class="relative aspect-[4/3] bg-gray-100">
+                    <img src="{{ asset('img/pexels-christina99999-29122851.jpg') }}" alt=""
+                        class="h-full w-full object-cover">
+
+                    {{-- Draft: bg-amber-50 text-amber-700 / dot bg-amber-500 --}}
+                    {{-- Public: bg-green-50 text-green-700 / dot bg-green-500 --}}
+                    <span
+                        class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 shadow-sm">
+                        <span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+                        Draft
+                    </span>
+                </div>
+
+                {{-- Content --}}
+                <div class="flex flex-col p-4">
+                    <h3 class=" line-clamp-2 font-semibold leading-snug text-gray-800">Dignissimos animi ut error
+                        iure qui</h3>
+                    <p class="mt-1 line-clamp-3 text-sm text-gray-500">Error exercitationem neque enim deserunt aut
+                        iure officiis facere et.</p>
+                    <div class="flex items-start flex-col justify-between gap-2 text-xs text-gray-500 mt-3">
+                        <span class="rounded bg-blue-200/60 px-2 py-0.5 font-medium text-blue-600">Economy</span>
+                    </div>
+                </div>
+
+                {{-- Footer: stats + actions --}}
+                <div class="flex items-center justify-between px-4 py-1">
+                    <div class="flex items-center gap-3 text-xs text-gray-500">
+                        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-heart text-gray-400"
+                                aria-hidden="true"></i> 2k</span>
+                        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-comment text-gray-400"
+                                aria-hidden="true"></i> 50</span>
+                    </div>
+
+                    <div class="flex items-center gap-0.5">
+                        <a href="#" aria-label="Edit article"
+                            class="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-800">
+                            <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" aria-label="Delete article"
+                            class="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-red-50 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
+                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
             </article>
         </div>
