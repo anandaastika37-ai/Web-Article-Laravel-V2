@@ -2,55 +2,85 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+use App\Models\Category;
 use App\Models\Article;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
-    public function index(){
+    // Menampilkan daftar artikel
+    public function index()
+    {
         $articles = Article::latest()->paginate(10);
-        return view('dashboard.manage' , compact('articles'));
+
+        return view('dashboard.manage', compact('articles'));
     }
 
-    public function create(){
-        return view('dashboard.form.create');
+    // Menampilkan form tambah artikel
+    public function create()
+    {
+        $categories = Category::all();
+
+        return view('dashboard.form.create', compact('categories'));
     }
 
+    // Menyimpan artikel baru
+    public function store(Request $request)
+    {
+        $data = $this->validated($request);
 
-    public function store(Request $request , Article  $article){
-        $article->create($this->validated($request));
+        $data['user_id'] = Auth::id();
+        $data['published_at'] = $data['status'] === 'public' ? now() : null;
+
+        Article::create($data);
 
         return redirect()->route('dashboard.manage')
-        ->with('success' , 'Produk Berhasil Ditambahkan');
+            ->with('success', 'Artikel Berhasil Ditambahkan');
     }
 
-    public function edit(){
-        return view('dashboard.form.update');
+    // Menampilkan form edit artikel
+    public function edit(Article $article)
+    {
+        $categories = Category::all();
+
+        return view('dashboard.form.update', compact('categories', 'article'));
     }
 
-    public function update(Request $request , Article $article){
-        $article->update($this->validated($request));
+    // Memperbarui artikel
+    public function update(Request $request, Article $article)
+    {
+        $data = $this->validated($request);
+
+        $article->update($data);
 
         return redirect()->route('dashboard.manage')
-        ->with('success' , 'Produk Berhasil Diedit');
+            ->with('success', 'Artikel Berhasil Diedit');
     }
-    public function delete(Article $article){
+
+    // Menghapus artikel
+    public function destroy(Article $article)
+    {
         $article->delete();
 
         return redirect()->route('dashboard.manage')
-        ->with('success' , 'Product Berhasil Dihapus');
+            ->with('success', 'Artikel Berhasil Dihapus');
     }
 
-    private function validated(Request $request): array{
+    // Validasi data artikel
+    private function validated(Request $request): array
+    {
         return $request->validate([
-            'headline' => 'required|string|max:225',
-            'subheadline' => 'required|string|max:225',
-            'lead' => 'required|string|max:225',
-            'reading_time' => 'required|integer',
-            'body_content' => 'required|string|max:255',
-            'quote' => 'nullable|string',
-            'tags' => 'nullable|string',
-            'published_at' => 'nullable|date',
+            'headline'       => 'required|string|max:225',
+            'subheadline'    => 'required|string|max:225',
+            'lead'           => 'required|string|max:225',
+            'reading_time'   => 'required|integer',
+            'body_content'   => 'required|string|max:255',
+            'quote'          => 'nullable|string',
+            'tags'           => 'nullable|string',
+            'category_id'    => 'nullable|exists:categories,id',
+            'status'         => 'required|in:public,draft',
+            'published_at'   => 'nullable',
         ]);
     }
 }

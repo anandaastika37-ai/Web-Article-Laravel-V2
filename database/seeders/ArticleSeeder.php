@@ -9,6 +9,6 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
-        Article::factory()->count(20)->create();
+        Article::factory()->count(50)->create();
     }
 }

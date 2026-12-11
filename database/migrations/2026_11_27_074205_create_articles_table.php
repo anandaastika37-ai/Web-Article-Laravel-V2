@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('body_content');
             $table->string('quote')->nullable();
             $table->string('tags')->nullable();
+            $table->string('status')->default('draft');
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });

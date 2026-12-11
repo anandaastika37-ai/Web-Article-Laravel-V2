@@ -21,6 +21,7 @@ class ArticleFactory extends Factory
             'body_content' => fake()->paragraphs(4, true),
             'quote'        => fake()->sentence(5),
             'tags'          => implode(',', fake()->words(4)),
+            'status'          => fake()->randomElement(['draft' , 'public']),
             'published_at' => now(),
         ];
     }

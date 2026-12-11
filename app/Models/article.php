@@ -8,7 +8,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Article extends Model
 {
-    protected $fillable = ['headline' , 'subheadline' , 'lead' , 'body_content' , 'reading_time' , 'quote' , 'tags' , 'published_at'];
+    protected $fillable = [
+    'user_id',
+    'headline',
+    'subheadline',
+    'lead',
+    'reading_time',
+    'body_content',
+    'quote',
+    'tags',
+    'status',
+    'category_id',
+    'published_at',];
 
     use HasFactory;
 
