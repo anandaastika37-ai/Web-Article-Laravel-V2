@@ -9,65 +9,50 @@ use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
-    // Menampilkan daftar artikel
     public function index()
     {
-        $articles = Article::latest()->paginate(10);
-
+        $articles = Article::latest()->paginate(12);
         return view('dashboard.manage', compact('articles'));
     }
 
-    // Menampilkan form tambah artikel
+    public function show(Article $article){
+        $article->load('user' , 'category');
+        return view('detailArticle' , compact('article'));
+    }
+
     public function create()
     {
         $categories = Category::all();
-
         return view('dashboard.form.create', compact('categories'));
     }
-
-    // Menyimpan artikel baru
     public function store(Request $request)
     {
         $data = $this->validated($request);
-
         $data['user_id'] = Auth::id();
         $data['published_at'] = $data['status'] === 'public' ? now() : null;
-
         Article::create($data);
-
         return redirect()->route('dashboard.manage')
             ->with('success', 'Artikel Berhasil Ditambahkan');
     }
-
-    // Menampilkan form edit artikel
     public function edit(Article $article)
     {
         $categories = Category::all();
 
         return view('dashboard.form.update', compact('categories', 'article'));
     }
-
-    // Memperbarui artikel
     public function update(Request $request, Article $article)
     {
         $data = $this->validated($request);
-
         $article->update($data);
-
         return redirect()->route('dashboard.manage')
             ->with('success', 'Artikel Berhasil Diedit');
     }
-
-    // Menghapus artikel
     public function destroy(Article $article)
     {
         $article->delete();
-
         return redirect()->route('dashboard.manage')
             ->with('success', 'Artikel Berhasil Dihapus');
     }
-
-    // Validasi data artikel
     private function validated(Request $request): array
     {
         return $request->validate([

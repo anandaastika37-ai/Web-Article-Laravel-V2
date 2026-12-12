@@ -9,7 +9,7 @@ class categoryController extends Controller
 {
     public function getCategoryName (){
         $categories = Category::all();
-        $allArticle = Article::all();
+        $allArticle = Article::where("status" , "=", "public")->latest()->paginate(10);
         return view('category' , compact('categories' , 'allArticle'));
     }
 

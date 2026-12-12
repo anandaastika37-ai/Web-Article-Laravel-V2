@@ -1,16 +1,27 @@
-@props(['href' => '#', 'active' => false, 'icon' => null])
+@props(['href', 'icon', 'active' => false, 'badge' => null])
 
-<li class="w-full">
+<li>
     <a href="{{ $href }}"
        @if ($active) aria-current="page" @endif
-       {{ $attributes->class([
-           'flex w-full items-center gap-4 rounded-md px-3 py-2.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white',
-           'bg-gray-200 text-gray-700' => $active,
-           'text-gray-300 hover:bg-gray-700 hover:text-white' => ! $active,
+       {{ $attributes->merge([
+           'class' => 'group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white '
+               . ($active ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'),
        ]) }}>
-        @if ($icon)
-            <i class="fa-solid {{ $icon }} w-6 text-center text-xl" aria-hidden="true"></i>
+
+        {{-- Penanda halaman aktif --}}
+        @if ($active)
+            <span aria-hidden="true" class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-white"></span>
         @endif
-        <span>{{ $slot }}</span>
+
+        <i class="fa-solid {{ $icon }} w-5 text-center text-base {{ $active ? 'text-white' : 'text-gray-500 group-hover:text-gray-300' }}"
+           aria-hidden="true"></i>
+
+        <span class="flex-1 truncate">{{ $slot }}</span>
+
+        @if ($badge)
+            <span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold leading-none text-gray-900">
+                {{ $badge }}
+            </span>
+        @endif
     </a>
 </li>

@@ -4,9 +4,10 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\categoryController;
 use App\Http\Controllers\ExploreController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('home'));
+Route::get('/', [HomeController::class , 'getArticle']);
 Route::get('/category', [categoryController::class, 'getCategoryName']);
 Route::get('/explore', [ExploreController::class, 'getPublicArticle']);
 
@@ -27,5 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('article.edit');
     Route::redirect('/form', '/write');
 
+    Route::get('/article/{article}' , [ArticleController::class , 'show'])->whereNumber('article')->name('article.show');
     Route::resource('article', ArticleController::class)->except(['index', 'show']);
 });

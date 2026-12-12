@@ -10,8 +10,10 @@
 </head>
 <body class="bg-gray-100">
     <x-sidebar-dashboard></x-sidebar-dashboard>
-    <main>
-        {{$slot}}
-    </main>
+    <div class="lg:pl-64">
+        <main class="p-4 sm:p-6 lg:p-8">
+            {{ $slot }}
+        </main>
+    </div>
 </body>
 </html>

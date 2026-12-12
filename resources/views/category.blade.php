@@ -21,5 +21,10 @@
                 <x-card-article :article="$article" iconSize="text-[18px]"/>
             @endforeach
         </div>
+        @if ($allArticle->hasPages())
+            <li class="list-none">{{ $allArticle->links() }}</li>
+        @else
+             <p class="py-20 text-center text-sm text-gray-500">Belum ada artikel untuk ditampilkan.</p>
+        @endif
     </div>
 </x-layout>
