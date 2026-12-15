@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+
 
 class Article extends Model
 {
@@ -25,10 +25,9 @@ class Article extends Model
 
     use HasFactory;
 
-    public function category(): BelongsTo{
-        return $this->belongsTo(Category::class);
-    }
-    public function user(): BelongsTo{
-        return $this->belongsTo(User::class);
-    }
+    public function category(): BelongsTo{return $this->belongsTo(Category::class);}
+    public function user(): BelongsTo{return $this->belongsTo(User::class);}
+    public function like(): HasMany{return $this->hasMany(Likes::class);}
+    public function saves(): HasMany{return $this->hasMany(Saves::class);}
+    public function comments(): HasMany{return $this->hasMany(Comments::class);}
 }

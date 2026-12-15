@@ -1,3 +1,8 @@
+<?php
+
+$tags = array_map('trim' , explode(',' , $article->tags))
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +17,7 @@
 
     <!-- Navigasi -->
     <nav class="flex items-center justify-between gap-3">
-        <a href="/manage"
+        <a href="{{ url()->previous() }}"
            class="inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-gray-600 transition hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-800">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             Back to articles
@@ -24,10 +29,10 @@
         <!-- Header -->
         <header class="border-b border-gray-200 p-5 sm:p-10">
             <div class="mb-4 flex flex-wrap items-center gap-2">
-                <span class="rounded-md bg-gray-800 px-2.5 py-1 text-xs font-medium text-white">Technology</span>
+                <span class="rounded-md bg-gray-800 px-2.5 py-1 text-xs font-medium text-white">{{ $article->category->name }}</span>
                 <span class="inline-flex items-center gap-1.5 rounded-md border border-gray-300 px-2.5 py-1 text-xs font-medium text-gray-600">
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    Public
+                    {{$article->status}}
                 </span>
             </div>
 
@@ -35,20 +40,20 @@
                 {{ $article->headline }}
             </h1>
             <p class="mt-3 text-lg leading-relaxed text-gray-500 sm:text-xl">
-                {{ $article->body_content }}
+                {{ $article->subheadline}}
             </p>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-gray-700" aria-hidden="true">J</span>
                     <div>
-                        <p class="text-sm font-medium text-gray-800">John Doe</p>
-                        <time datetime="2026-12-12" class="text-xs text-gray-500">{{$article->published_at->format('D M Y')}}</time>
+                        <p class="text-sm font-medium text-gray-800">{{ $article->user->username }}</p>
+                        <time datetime="2026-12-12" class="text-xs text-gray-500">{{$article->published_at}}</time>
                     </div>
                 </div>
                 <p class="inline-flex items-center gap-2 text-sm text-gray-500">
                     <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                    5 min read
+                    {{ $article->reading_time }} min read
                 </p>
             </div>
         </header>
@@ -56,19 +61,15 @@
         <!-- Isi artikel -->
         <div class="space-y-6 p-5 sm:p-10">
             <p class="text-lg font-medium leading-8 text-gray-800">
-                A good interface does not need to be busy. It needs to be clear, predictable, and comfortable to read.
+                {{ $article->lead }}
             </p>
             <p class="text-base leading-8 text-gray-700">
-                When every page uses the same spacing, borders, and type sizes, readers stop thinking about the layout and focus on the content. Tailwind makes this easier because the values come from one shared scale.
+                {{$article->body_content}}
             </p>
-            <p class="text-base leading-8 text-gray-700">
-                Start with the parts that appear most often, such as buttons, inputs, and cards. Once those feel right, new pages come together much faster.
-            </p>
-
             <blockquote class="my-8 border-l-4 border-gray-800 bg-gray-50 px-6 py-5">
                 <i class="fa-solid fa-quote-left text-gray-400" aria-hidden="true"></i>
                 <p class="mt-2 text-xl font-semibold leading-relaxed text-gray-800 sm:text-2xl">
-                    Consistency is what makes a simple design feel finished.
+                    {{ $article->quote }}
                 </p>
             </blockquote>
 
@@ -100,9 +101,9 @@
         <!-- Tags -->
         <footer class="border-t border-gray-200 px-5 py-4 sm:px-10">
             <ul class="flex flex-wrap gap-2" aria-label="Tags">
-                <li class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs text-gray-600">#laravel</li>
-                <li class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs text-gray-600">#tailwind</li>
-                <li class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs text-gray-600">#web</li>
+                @foreach ($tags as $tag)
+                <li class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs text-gray-600">#{{$tag}}</li>
+                @endforeach
             </ul>
         </footer>
     </article>
@@ -112,6 +113,13 @@
         <h2 class="text-base font-semibold text-gray-800">Comments (3)</h2>
 
         <div class="mt-4">
+            <div class="mb-2 flex items-center gap-2">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-800 text-sm font-medium uppercase text-white" aria-hidden="true">
+                    {{ mb_substr(auth()->user()->username, 0, 1) }}
+                </span>
+                <p class="text-sm text-gray-500"> <span class="font-semibold text-gray-800">{{ auth()->user()->username }}</span>
+                </p>
+            </div>
             <label for="comment" class="sr-only">Write a comment</label>
             <textarea id="comment" rows="3" placeholder="Write a comment..."
                       class="w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 shadow-sm placeholder:text-gray-400 focus:border-gray-800 focus:outline-none focus:ring-1 focus:ring-gray-800"></textarea>

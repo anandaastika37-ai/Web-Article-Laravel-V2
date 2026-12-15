@@ -6,7 +6,7 @@
             <img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="{{ asset('img/pexels-christina99999-29122851.jpg') }}" alt="{{ $article->headline }}"
                 loading="lazy">
-            <span class="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-blue-900 shadow-sm">
+            <span class="absolute left-3 top-3 rounded-md bg-white px-3 py-1 text-xs font-semibold text-blue-900 shadow-sm">
                 {{ $article->category->name }}
             </span>
         </div>
