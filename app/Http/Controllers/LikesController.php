@@ -1,12 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\Article;
-use App\Models\Likes;
-use App\Models\Saves;
-use App\Models\Comments;
 use Illuminate\Http\Request;
+
 
 class LikesController extends Controller{
     public function getLike(Request $request , Article $article){
@@ -15,10 +12,14 @@ class LikesController extends Controller{
             'count' => $article->likes()->count()
         ]);
     }
-}
-class SavesController extends Controller{
 
-}
-class CommentController extends Controller{
+    public function toggle(Request $request , Article $article){
+        $userId = $request->user()->id;
 
+        if( ! $article->likes()->where('user_id' , $userId)->delete()){
+            $article->likes()->createOrFirst(['user_id' => $userId]);
+        }
+
+        return $this->getLike($request , $article);
+    }
 }

@@ -6,6 +6,10 @@ use App\Http\Controllers\categoryController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\LikesController;
+use App\Http\Controllers\SavesController;
+
 
 Route::get('/', [HomeController::class , 'getArticle']);
 Route::get('/category', [categoryController::class, 'getCategoryName']);
@@ -30,4 +34,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/article/{article}' , [ArticleController::class , 'show'])->whereNumber('article')->name('article.show');
     Route::resource('article', ArticleController::class)->except(['index', 'show']);
+});
+
+
+Route::middleware('auth')->group(function () {
+    Route::post('/article/{article}/like', [LikesController::class, 'toggle'])->name('article.like');
+    Route::post('/article/{article}/save', [SavesController::class, 'toggle'])->name('article.save');
+    Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });

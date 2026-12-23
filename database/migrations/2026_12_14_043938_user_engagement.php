@@ -11,34 +11,36 @@ return new class extends Migration
      */
     public function up(): void
     {
-            Schema::create('like' , function(Blueprint $table){
+            Schema::create('likes' , function(Blueprint $table){
                 $table->id();
                 $table->foreignId('user_id')->constrained()->cascadeOnDelete();
                 $table->foreignId('article_id')->constrained()->cascadeOnDelete();
                 $table->unique(['user_id' , 'article_id']);
+                $table->timestamps();
             });
 
-            Schema::create('save' , function(Blueprint $table){
+            Schema::create('saves' , function(Blueprint $table){
                 $table->id();
                 $table->foreignId('user_id')->constrained()->cascadeOnDelete();
                 $table->foreignId('article_id')->constrained()->cascadeOnDelete();
                 $table->unique(['user_id' , 'article_id']);
+                $table->timestamps();
             });
 
-            Schema::create('comment' , function(Blueprint $table){
+            Schema::create('comments' , function(Blueprint $table){
                 $table->id();
                 $table->foreignId('user_id')->constrained()->cascadeOnDelete();
                 $table->foreignId('article_id')->constrained()->cascadeOnDelete();
-                $table->string('body_comment');
+                $table->string('body_comment' , 300);
+                $table->timestamps();
             });
 
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('likes');
+        Schema::dropIfExists('saves');
+        Schema::dropIfExists('comments');
     }
 };
